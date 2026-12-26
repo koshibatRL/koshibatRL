@@ -1,0 +1,46 @@
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/hero-night-tall.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-night.svg">
+  <source media="(max-width: 600px)" srcset="assets/hero-day-tall.svg">
+  <img src="assets/hero-day.svg" width="100%" alt="Koki Shibata. A snow-covered peak in New Zealand by day, or Tokyo Tower at night in dark mode.">
+</picture>
+</p>
+
+I’m an ASIC designer in Tokyo. I also work on running language models that don’t fit in GPU memory.
+
+Master’s in electrical engineering, University of Tokyo.
+
+### CRISP
+
+Runs Llama 3.1 70B in FP16 on one 16&nbsp;GB V100. The full weights stay in CPU memory. The CPU computes the largest input channels exactly, and the GPU covers the rest with a low-rank approximation. Decode throughput is 3.8× that of llama.cpp and 23× that of Hugging Face Accelerate offload.
+
+[CRISP: Partitioning LLM Inference Across Main Memory and HBM](https://doi.org/10.1109/aicas69579.2026.11761569), AICAS&nbsp;2026
+
+### Earlier papers
+
+First author
+
+- [Invertible prediction model for Si₃N₄ wet etching](https://doi.org/10.1109/edtm61175.2025.11041419), EDTM&nbsp;2025
+- [Automated recipe creation for single-wafer wet etching](https://doi.org/10.1109/snw63608.2024.10639220), SNW&nbsp;2024
+
+Second author
+
+- [Gaussian process regression vs. a numerical model for Si₃N₄ wet etching](https://doi.org/10.35848/1347-4065/ae4df6), JJAP&nbsp;2026
+- [Si₃N₄ wet etching rate prediction with small training data](https://doi.org/10.7567/ssdm.2025.a-3-05), SSDM&nbsp;2025
+- [Bayesian neural network from random telegraph noise in 40&nbsp;nm ReRAM](https://doi.org/10.1109/imw61990.2025.11026940), IMW&nbsp;2025
+
+### Side project
+
+[ostrich-leg](https://github.com/koshibatRL/ostrich-leg): a biped simulation comparing a motorized knee with two spring-loaded ones.
+
+<p>
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/sheep-tall.svg">
+  <img src="assets/sheep.svg" width="100%" alt="A sheep crossing a hill path above a lake in New Zealand">
+</picture>
+<br>
+<sub>New Zealand</sub>
+</p>
+
+<!-- 最終更新: 2026-12-26 -->

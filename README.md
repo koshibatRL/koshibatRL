@@ -1,7 +1,8 @@
 <p>
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/hero-night-tall.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-night.svg">
+  <!-- wide first: with a fixed theme, GitHub rewrites every dark source to match always, and the first one wins -->
+  <source media="(prefers-color-scheme: dark) and (min-width: 601px)" srcset="assets/hero-night.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-night-tall.svg">
   <source media="(max-width: 600px)" srcset="assets/hero-day-tall.svg">
   <img src="assets/hero-day.svg" width="100%" alt="Koki Shibata. A snow-covered peak in New Zealand by day, or Tokyo Tower at night in dark mode.">
 </picture>

@@ -30,7 +30,16 @@ Second author
 - [Si₃N₄ wet etching rate prediction with small training data](https://doi.org/10.7567/ssdm.2025.a-3-05), SSDM&nbsp;2025
 - [Bayesian neural network from random telegraph noise in 40&nbsp;nm ReRAM](https://doi.org/10.1109/imw61990.2025.11026940), IMW&nbsp;2025
 
-### Side project
+### Side projects
+
+agent-orb: a sphere for the terminal that stirs when my AI agents are working. The colors here are the ones a silicon nitride film shows as its thickness changes.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/orb-dark.svg">
+  <img src="assets/orb-light.svg" width="302" alt="agent-orb, a slowly turning sphere drawn in ASCII characters">
+</picture>
+</p>
 
 [ostrich-leg](https://github.com/koshibatRL/ostrich-leg): a biped simulation comparing a motorized knee with two spring-loaded ones.
 

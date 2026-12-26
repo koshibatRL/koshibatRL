@@ -8,7 +8,7 @@
 </picture>
 </p>
 
-I’m an ASIC designer in Tokyo. I also work on running language models that don’t fit in GPU memory.
+I’m an ASIC designer in Tokyo. I write RTL in SystemVerilog. I also work on running language models that don’t fit in GPU memory.
 
 Master’s in electrical engineering, University of Tokyo.
 

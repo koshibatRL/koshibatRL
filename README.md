@@ -21,10 +21,10 @@ Runs Llama 3.1 70B in FP16 on one 16&nbsp;GB V100. The full weights stay in CPU 
   <source media="(prefers-color-scheme: dark) and (min-width: 601px)" srcset="assets/crisp-dark.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/crisp-dark-tall.svg">
   <source media="(max-width: 600px)" srcset="assets/crisp-light-tall.svg">
-  <img src="assets/crisp-light.svg" width="100%" alt="The 140 GB of weights in CPU memory and the 16 GB of the V100, drawn to scale. Half of the weight columns are computed on the CPU. Low-rank factors for the rest take 6 GB of the V100. Decoding runs at 0.23 tokens per second with CRISP, 0.06 with llama.cpp and 0.01 with HF Accelerate.">
+  <img src="assets/crisp-light.svg" width="100%" alt="How CRISP splits one matrix product. The largest half of the inputs goes to the CPU, which holds all 140 GB of weights and uses only the matching columns, exactly. The rest goes to the GPU, which holds two thin matrices, 6 GB, that stand in for the weights. The two results are added to give the output.">
 </picture>
 <br>
-<sub>Areas are to scale. The picked channels change at the measured speed, a token every four seconds.</sub>
+<sub>One matrix product, slowed down. The input is an example.</sub>
 </p>
 
 [CRISP: Partitioning LLM Inference Across Main Memory and HBM](https://doi.org/10.1109/aicas69579.2026.11761569), AICAS&nbsp;2026

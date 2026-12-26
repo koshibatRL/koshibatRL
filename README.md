@@ -33,12 +33,12 @@ Second author
 
 ### Side projects
 
-[agent-orb](https://github.com/koshibatRL/agent-orb): a sphere for the terminal that stirs when my AI agents are working. The colors here are the ones a silicon nitride film shows as its thickness changes.
+[agent-orb](https://github.com/koshibatRL/agent-orb): a sphere for the terminal that ripples when my coding agents work. Each tool call lands on it as a drop, and when an agent finishes or asks a question, the sphere turns to show which one. Its color is that of a silicon nitride film that gets one nanometer thinner with every 1,000 tokens they write.
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/orb-dark.svg">
-  <img src="assets/orb-light.svg" width="302" alt="agent-orb, a slowly turning sphere drawn in ASCII characters">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/orb-dark.webp">
+  <img src="assets/orb-light.webp" width="320" alt="agent-orb, a turning sphere of characters with rings spreading over it">
 </picture>
 </p>
 

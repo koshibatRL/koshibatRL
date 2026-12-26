@@ -31,7 +31,7 @@ Second author
 - [Si₃N₄ wet etching rate prediction with small training data](https://doi.org/10.7567/ssdm.2025.a-3-05), SSDM&nbsp;2025
 - [Bayesian neural network from random telegraph noise in 40&nbsp;nm ReRAM](https://doi.org/10.1109/imw61990.2025.11026940), IMW&nbsp;2025
 
-### Side projects
+### Side project
 
 [agent-orb](https://github.com/koshibatRL/agent-orb): a sphere for the terminal that ripples when my coding agents work. Each tool call lands on it as a drop, and when an agent finishes or asks a question, the sphere turns to show which one. Its color is that of a silicon nitride film that gets one nanometer thinner with every 1,000 tokens they write.
 
@@ -41,8 +41,6 @@ Second author
   <img src="assets/orb-light.webp" width="320" alt="agent-orb, a turning sphere of characters with rings spreading over it">
 </picture>
 </p>
-
-[ostrich-leg](https://github.com/koshibatRL/ostrich-leg): a biped simulation comparing a motorized knee with two spring-loaded ones.
 
 <p>
 <picture>

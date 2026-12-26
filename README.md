@@ -31,6 +31,27 @@ The split into exact top inputs and a low-rank rest comes from [R-Sparse](https:
 
 [CRISP: Partitioning LLM Inference Across Main Memory and HBM](https://doi.org/10.1109/aicas69579.2026.11761569), AICAS&nbsp;2026
 
+### DRAM per token
+
+What DRAM does while a MacBook runs a language model. I count the bytes that DRAM delivers, take bandwidth away to see what slows down, and time pairs of reads to find out which addresses share a bank or a row.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (min-width: 601px)" srcset="assets/dram-dark.gif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dram-dark-narrow.gif">
+  <source media="(max-width: 600px)" srcset="assets/dram-light-narrow.gif">
+  <img src="assets/dram-light.gif" width="760" alt="One answer of 64 tokens from Qwen2.5-3B, generated in four ways, with the bandwidth at which the GPU reads DRAM. With 8-bit weights, drafts cut the reads from 214 to 119 GB and the time from 1.24 to 0.93 s. With 4-bit weights, they cut the reads from 113 to 69 GB, but the time grows from 0.71 to 0.82 s.">
+</picture>
+<br>
+<sub>Qwen2.5-3B on an M2 Pro. Drafts are tokens that a smaller model guesses and the large one checks together.</sub>
+</p>
+
+One token at a time, Qwen2.5-3B reads 1.89 times fewer bytes at 4 bits per weight than at 8, and is 1.73 times faster. Speculative decoding also saves bytes, but here it pays off only at 8 bits. At 4 bits, DRAM is not what the checks wait for.
+
+Banks and rows can be mapped without root. A 16&nbsp;KB page opens rows in 64 of 256 banks, and the three pages next to it use the same rows. A better read order would save little: seven real loads need at most 1.9% of the computer’s power more than a loop with the read pattern of llama.cpp.
+
+[dram-per-token](https://github.com/koshibatRL/dram-per-token), with a profiler for MLX code. Everything was measured on one M2&nbsp;Pro.
+
 ### Earlier papers
 
 First author
@@ -64,4 +85,4 @@ Second author
 <sub>New Zealand</sub>
 </p>
 
-<!-- 最終更新: 2026-12-26 -->
+<!-- 最終更新: 2026-12-27 -->

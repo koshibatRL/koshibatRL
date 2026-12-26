@@ -32,7 +32,7 @@ Second author
 
 ### Side projects
 
-agent-orb: a sphere for the terminal that stirs when my AI agents are working. The colors here are the ones a silicon nitride film shows as its thickness changes.
+[agent-orb](https://github.com/koshibatRL/agent-orb): a sphere for the terminal that stirs when my AI agents are working. The colors here are the ones a silicon nitride film shows as its thickness changes.
 
 <p align="center">
 <picture>

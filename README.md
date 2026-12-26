@@ -27,6 +27,8 @@ Runs Llama 3.1 70B in FP16 on one 16&nbsp;GB V100. The full weights stay in CPU 
 <sub>One matrix product, slowed down. The input is an example.</sub>
 </p>
 
+The split into exact top inputs and a low-rank rest comes from [R-Sparse](https://arxiv.org/abs/2504.19449). CRISP runs the exact part on the CPU and fits the low-rank part to the inputs left for the GPU. On Llama 3.1 8B, perplexity is level with an R-Sparse baseline at 50% sparsity and lower above it.
+
 [CRISP: Partitioning LLM Inference Across Main Memory and HBM](https://doi.org/10.1109/aicas69579.2026.11761569), AICAS&nbsp;2026
 
 ### Earlier papers

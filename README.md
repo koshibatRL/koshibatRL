@@ -48,6 +48,8 @@ What DRAM does while a MacBook runs a language model. I count the bytes that DRA
 
 One token at a time, Qwen2.5-3B reads 1.89 times fewer bytes at 4 bits per weight than at 8, and is 1.73 times faster. Speculative decoding also saves bytes, but here it pays off only at 8 bits. At 4 bits, DRAM is not what the checks wait for.
 
+Larger models in llama.cpp wait for more than DRAM, too. My patches merge many small steps of the GPU, and read less memory. LFM2.5-8B writes 1.59 times and MiniCPM5-15B 1.64 times as fast as in llama.cpp, with about 30% less energy per token. That holds in my test program, which always takes the most likely token.
+
 Banks and rows can be mapped without root. A 16&nbsp;KB page opens rows in 64 of 256 banks, and the three pages next to it use the same rows. A better read order would save little: seven real loads need at most 1.9% of the computer’s power more than a loop with the read pattern of llama.cpp.
 
 [dram-per-token](https://github.com/koshibatRL/dram-per-token), with a profiler for MLX code. Everything was measured on one M2&nbsp;Pro.

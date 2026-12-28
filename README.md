@@ -46,7 +46,7 @@ The split into exact top inputs and a low-rank rest comes from [R-Sparse](https:
 
 <sub>The panels are schematic; the times per token are measured. In the bars, gray is about the least time that memory needs, and blue is everything else.</sub>
 
-A second model, MiniCPM5-15B-A2.5B, gains as much. The patches are for these two only, and eight tokens at once need the most likely token every time. With tokens drawn at random, the default in llama-server, a small trial still gave 1.3 to 1.5&nbsp;times. The answers differ slightly from those of llama.cpp because of rounding. I did not measure how fast the prompt is read.
+A second model, MiniCPM5-15B-A2.5B, gains as much. The patches are for these two only. The times are for temperature 0, where the model always picks the most likely token. With sampling, at the settings that the makers of the models recommend, llama-server is still 1.5 to 1.6&nbsp;times as fast. The answers differ slightly from those of llama.cpp because of rounding. I did not measure how fast the prompt is read.
 
 [dram-per-token](https://github.com/koshibatRL/dram-per-token) has the patches, all measurements and a profiler. Most of the single ideas were known, and [the report](https://github.com/koshibatRL/dram-per-token/blob/main/docs/report.md#eight-tokens-in-a-row) says where they come from. I have not found this way to check eight tokens at once elsewhere.
 

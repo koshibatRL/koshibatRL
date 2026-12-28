@@ -44,7 +44,7 @@ The split into exact top inputs and a low-rank rest comes from [R-Sparse](https:
   </picture>
 </p>
 
-Gray is about the least time that memory needs. I measured two mixture-of-experts models in my own test program, which always picks the most likely token. With tokens drawn at random, a small trial still gave 1.3 to 1.5&nbsp;times.
+Gray is about the least time that memory needs. I measured two mixture-of-experts models in my own test program, which always picks the most likely token. In llama-server, the gain is almost as large. With tokens drawn at random, a small trial still gave 1.3 to 1.5&nbsp;times.
 
 [dram-per-token](https://github.com/koshibatRL/dram-per-token) has the patches, all measurements and a profiler. [A two-minute video](https://koshibatrl.github.io/#memory) shows how the memory is organized.
 

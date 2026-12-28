@@ -14,7 +14,7 @@ Master’s in electrical engineering, University of Tokyo.
 
 ### CRISP
 
-Runs Llama 3.1 70B in FP16 on one 16&nbsp;GB V100. The full weights stay in CPU memory. The CPU computes the largest input channels exactly, and the GPU covers the rest with a low-rank approximation. Decode throughput is 3.8× that of llama.cpp and 23× that of Hugging Face Accelerate offload. The first token takes longer than with llama.cpp, 44&nbsp;s against 21&nbsp;s for a 128-token prompt.
+**Runs Llama 3.1 70B in FP16 on one 16&nbsp;GB V100.** The full weights stay in CPU memory. The CPU computes the largest input channels exactly, and the GPU covers the rest with a low-rank approximation. Decode throughput is 3.8× that of llama.cpp and 23× that of Hugging Face Accelerate offload. The first token takes longer than with llama.cpp, 44&nbsp;s against 21&nbsp;s for a 128-token prompt.
 
 <p>
 <picture>
@@ -33,26 +33,20 @@ The split into exact top inputs and a low-rank rest comes from [R-Sparse](https:
 
 ### DRAM per token
 
-What DRAM does while a MacBook runs a language model. I count the bytes that DRAM delivers, take bandwidth away to see what slows down, and time pairs of reads to find out which addresses share a bank or a row.
+**Decoding on a MacBook, 1.6 times as fast as llama.cpp.** To write one token, LFM2.5-8B-A1B reads 1.07&nbsp;GB of weights. At full speed, the memory of my MacBook delivers them in about 5.5&nbsp;ms, but llama.cpp takes 9.3&nbsp;ms. My patches make it 5.8&nbsp;ms: the GPU waits less often, and a token reads 15% less.
 
-<p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark) and (min-width: 601px)" srcset="assets/dram-dark.gif">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dram-dark-narrow.gif">
-  <source media="(max-width: 600px)" srcset="assets/dram-light-narrow.gif">
-  <img src="assets/dram-light.gif" width="760" alt="One answer of 64 tokens from Qwen2.5-3B, generated in four ways, with the bandwidth at which the GPU reads DRAM. With 8-bit weights, drafts cut the reads from 214 to 119 GB and the time from 1.24 to 0.93 s. With 4-bit weights, they cut the reads from 113 to 69 GB, but the time grows from 0.71 to 0.82 s.">
-</picture>
-<br>
-<sub>Qwen2.5-3B on an M2 Pro. Drafts are tokens that a smaller model guesses and the large one checks together.</sub>
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark) and (min-width: 1012px)" srcset="assets/token-dark.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/token-dark-narrow.svg">
+    <source media="(max-width: 1011px)" srcset="assets/token-light-narrow.svg">
+    <img src="assets/token-light.svg" alt="Time per token while decoding, on an M2 Pro. LFM2.5-8B-A1B: llama.cpp takes 9.3 ms, of which memory needs about 5.5; with the patches 5.8 ms, of which memory needs about 4.7. MiniCPM5-15B-A2.5B: 15.1 ms, of which 8.2; with the patches 9.2 ms, of which 7.5. Both are 1.6 times as fast.">
+  </picture>
 </p>
 
-One token at a time, Qwen2.5-3B reads 1.89 times fewer bytes at 4 bits per weight than at 8, and is 1.73 times faster. Speculative decoding also saves bytes, but here it pays off only at 8 bits. At 4 bits, DRAM is not what the checks wait for.
+Gray is about the least time that memory needs. I measured two mixture-of-experts models in my own test program, which always picks the most likely token. With tokens drawn at random, a small trial still gave 1.3 to 1.5&nbsp;times.
 
-Larger models in llama.cpp wait for more than DRAM, too. My patches merge many small steps of the GPU, and read less memory. LFM2.5-8B writes 1.59 times and MiniCPM5-15B 1.64 times as fast as in llama.cpp, with about 30% less energy per token. That holds in my test program, which always takes the most likely token.
-
-Banks and rows can be mapped without root. A 16&nbsp;KB page opens rows in 64 of 256 banks, and the three pages next to it use the same rows. A better read order would save little: seven real loads need at most 1.9% of the computer’s power more than a loop with the read pattern of llama.cpp.
-
-[dram-per-token](https://github.com/koshibatRL/dram-per-token), with a profiler for MLX code. Everything was measured on one M2&nbsp;Pro.
+[dram-per-token](https://github.com/koshibatRL/dram-per-token) has the patches, all measurements and a profiler. [A two-minute video](https://koshibatrl.github.io/#memory) shows how the memory is organized.
 
 ### Earlier papers
 
@@ -87,4 +81,4 @@ Second author
 <sub>New Zealand</sub>
 </p>
 
-<!-- 最終更新: 2026-12-27 -->
+<!-- 最終更新: 2026-12-28 -->

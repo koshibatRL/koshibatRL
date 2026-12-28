@@ -33,20 +33,22 @@ The split into exact top inputs and a low-rank rest comes from [R-Sparse](https:
 
 ### DRAM per token
 
-**Decoding on a MacBook, 1.6 times as fast as llama.cpp.** To write one token, LFM2.5-8B-A1B reads 1.07&nbsp;GB of weights. At full speed, the memory of my MacBook delivers them in about 5.5&nbsp;ms, but llama.cpp takes 9.3&nbsp;ms. My patches make it 5.8&nbsp;ms: the GPU waits less often, and a token reads 15% less.
+**Decoding on a MacBook, 1.6 times as fast as llama.cpp.** To write one token, LFM2.5-8B-A1B reads 1.07&nbsp;GB of its weights. The memory (DRAM) of my MacBook could deliver them in about 5.5&nbsp;ms, but llama.cpp takes 9.3&nbsp;ms. With my patches, it takes 5.8&nbsp;ms. Two changes bring about two thirds of the gain. Small operations join the large matrix products, so the GPU waits less often. And a small table stands in for the output matrix, a fifth of what a token reads; one read of the real matrix then checks eight tokens at once. The rest comes from faster kernels, the programs that run on the GPU, and from a CPU core that stays awake.
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark) and (min-width: 1012px)" srcset="assets/token-dark.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/token-dark-narrow.svg">
-    <source media="(max-width: 1011px)" srcset="assets/token-light-narrow.svg">
-    <img src="assets/token-light.svg" alt="Time per token while decoding, on an M2 Pro. LFM2.5-8B-A1B: llama.cpp takes 9.3 ms, of which memory needs about 5.5; with the patches 5.8 ms, of which memory needs about 4.7. MiniCPM5-15B-A2.5B: 15.1 ms, of which 8.2; with the patches 9.2 ms, of which 7.5. Both are 1.6 times as fast.">
+    <source media="(prefers-color-scheme: dark) and (min-width: 1160px)" srcset="assets/how-dark.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/how-dark-narrow.svg">
+    <source media="(max-width: 1159px)" srcset="assets/how-light-narrow.svg">
+    <img src="assets/how-light.svg" alt="What the patches change in LFM2.5-8B-A1B. First, the GPU waits less: small operations join the large matrix products, so there are 149 instead of 387 waits per token. Second, a token reads less, 0.91 instead of 1.07 GB: a small table stands in for the output matrix, a fifth of what a token reads, and after eight tokens, one read of the real matrix checks them all. The rest of the model is read for every token as before. The time per token falls from 9.3 ms in llama.cpp to 8.2 ms with faster kernels and a CPU core that stays awake, to 6.9 ms with merged operations, and to 5.8 ms with eight tokens in a row: 172 instead of 108 tokens per second, 1.6 times as fast.">
   </picture>
 </p>
 
-Gray is about the least time that memory needs. I measured two mixture-of-experts models in my own test program, which always picks the most likely token. In llama-server, the gain is almost as large. With tokens drawn at random, a small trial still gave 1.3 to 1.5&nbsp;times.
+<sub>The panels are schematic; the times per token are measured. In the bars, gray is about the least time that memory needs, and blue is everything else.</sub>
 
-[dram-per-token](https://github.com/koshibatRL/dram-per-token) has the patches, all measurements and a profiler. [A two-minute video](https://koshibatrl.github.io/#memory) shows how the memory is organized.
+A second model, MiniCPM5-15B-A2.5B, gains as much. The patches are for these two only, and eight tokens at once need the most likely token every time. With tokens drawn at random, the default in llama-server, a small trial still gave 1.3 to 1.5&nbsp;times. The answers differ slightly from those of llama.cpp because of rounding. I did not measure how fast the prompt is read.
+
+[dram-per-token](https://github.com/koshibatRL/dram-per-token) has the patches, all measurements and a profiler. Most of the single ideas were known, and [the report](https://github.com/koshibatRL/dram-per-token/blob/main/docs/report.md#eight-tokens-in-a-row) says where they come from. I have not found this way to check eight tokens at once elsewhere.
 
 ### Earlier papers
 
